@@ -1,0 +1,284 @@
+/* Custom Branding CSS Core Variables Matrix Definitions */
+:root {
+    --primary-royal-blue: #0b5ed7;
+    --secondary-pure-white: #ffffff;
+    --accent-gold-metallic: #ffc107;
+    --success-emerald-green: #198754;
+    --danger-crimson-red: #dc3545;
+    
+    --bg-main-canvas: #f8f9fa;
+    --bg-card-canvas: #ffffff;
+    --bg-sidebar-canvas: #1e293b;
+    --text-primary-color: #0f172a;
+    --text-secondary-color: #475569;
+    --border-color-token: #e2e8f0;
+}
+
+/* Dark Mode Dynamic Palette Mutation Override Map Values */
+body.dark-theme {
+    --bg-main-canvas: #0f172a;
+    --bg-card-canvas: #1e293b;
+    --bg-sidebar-canvas: #0f172a;
+    --text-primary-color: #f8fafc;
+    --text-secondary-color: #94a3b8;
+    --border-color-token: #334155;
+    --primary-royal-blue: #3b82f6;
+}
+
+/* Base Body Framework Configuration Rules */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main-canvas);
+    color: var(--text-primary-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+/* Utility Design Class Extension Mappings */
+.bg-primary-custom { background-color: var(--primary-royal-blue) !important; }
+.text-primary-custom { color: var(--primary-royal-blue) !important; }
+.text-warning-custom { color: var(--accent-gold-metallic) !important; }
+.btn-warning-custom {
+    background-color: var(--accent-gold-metallic) !important;
+    border-color: var(--accent-gold-metallic) !important;
+}
+.btn-warning-custom:hover {
+    background-color: #e0a800 !important;
+    filter: brightness(0.95);
+}
+
+/* Sidebar Navigation Aesthetics */
+.sidebar {
+    background-color: var(--bg-sidebar-canvas);
+    min-height: calc(100vh - 56px);
+    border-right: 1px solid var(--border-color-token);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.sidebar .nav-link {
+    color: #94a3b8;
+    padding: 0.8rem 1rem;
+    font-weight: 500;
+    border-radius: 6px;
+    margin: 0.2rem 0.75rem;
+    display: d-flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    color: var(--secondary-pure-white);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-royal-blue) !important;
+}
+
+.menu-icon {
+    width: 20px;
+    margin-right: 10px;
+}
+
+/* Main Board View Space Framework Structure */
+.main-content {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.card {
+    background-color: var(--bg-card-canvas);
+    border-color: var(--border-color-token);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-header {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-bottom: 1px solid var(--border-color-token);
+    color: var(--text-primary-color);
+}
+
+/* Interactive Bus Layout Topology Canvas */
+.bus-container {
+    max-width: 320px;
+    border: 2px solid #94a3b8 !important;
+    border-radius: 16px !important;
+}
+
+.seat-row-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.4fr 1fr 1fr;
+    align-items: center;
+    text-align: center;
+}
+
+.aisle-space {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+/* Interactive Seat Node Element Matrix */
+.seat-node {
+    aspect-ratio: 1;
+    background-color: var(--success-emerald-green);
+    color: var(--secondary-pure-white);
+    font-weight: 700;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+}
+
+.seat-node:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.seat-node.selected {
+    background-color: var(--accent-gold-metallic) !important;
+    color: #000000 !important;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.1);
+    animation: pulse-select 0.4s ease;
+}
+
+.seat-node.booked {
+    background-color: var(--danger-crimson-red) !important;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+    opacity: 0.85;
+}
+
+.legend-box {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* Animations Core Stylesheet */
+.animated-fade-in {
+    animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-select {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Analytic Wrapper Constraints */
+.chart-wrapper {
+    position: relative;
+    max-height: 280px;
+}
+
+/* Thermal Printer Optimization Layout Blueprint */
+.receipt-container {
+    width: 100%;
+    max-width: 360px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #000000 !important;
+}
+
+.border-dashed {
+    border-style: dashed !important;
+    border-width: 1px 0 0 0 !important;
+    border-color: #334155 !important;
+}
+
+.mock-stamp-box {
+    width: 75px;
+    height: 75px;
+    border: 3px double var(--danger-crimson-red);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    padding: 2px;
+}
+
+.stamp-inner {
+    border: 1px dashed var(--danger-crimson-red);
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    line-height: 1.1;
+}
+
+.mock-barcode-strip {
+    height: 35px;
+    background: linear-gradient(90deg, 
+        #000 0%, #000 5%, #fff 5%, #fff 8%,
+        #000 8%, #000 15%, #fff 15%, #fff 18%,
+        #000 18%, #000 22%, #fff 22%, #fff 30%,
+        #000 30%, #000 32%, #fff 32%, #fff 40%,
+        #000 40%, #000 55%, #fff 55%, #fff 58%,
+        #000 58%, #000 70%, #fff 70%, #fff 75%,
+        #000 75%, #000 88%, #fff 88%, #fff 92%,
+        #000 92%, #000 100%
+    );
+}
+
+.very-small-text { font-size: 0.65rem; }
+.monospace-field { font-family: monospace; font-size: 0.8rem; }
+.small-table { font-size: 0.85rem; }
+
+/* HARD PRINT TARGET LAYOUT INTERACTION QUERY RULES */
+@media print {
+    .no-print, .navbar, #sidebarMenu, .btn, .modal-header, .modal-footer {
+        display: none !important;
+    }
+    body, .main-content, .container-fluid, .row {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .modal {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+        opacity: 1 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .modal-dialog {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .modal-content {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .receipt-container {
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+    }
+}

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMKIL SAFARIS - Bus Booking System</title>
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom no-print">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#" onclick="switchTab('dashboard')">
+                <i class="fa-solid fa-bus-nav text-warning-custom me-2 fs-3"></i>
+                <span class="fw-bold tracking-wide" id="nav-company-name">SAMKIL SAFARIS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="d-flex align-items-center ms-auto">
+                <button class="btn btn-outline-light btn-sm me-3" id="theme-toggle" onclick="toggleDarkMode()">
+                    <i class="fa-solid fa-moon"></i> Dark Mode
+                </button>
+                <div class="text-white small d-none d-sm-block">
+                    <i class="fa-solid fa-user-shield me-1"></i> Admin Panel
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-sidebar sidebar collapse no-print">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="tab-dashboard" href="#" onclick="switchTab('dashboard')">
+                                <i class="fa-solid fa-chart-pie menu-icon"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="tab-booking" href="#" onclick="switchTab('booking')">
+                                <i class="fa-solid fa-ticket menu-icon"></i> Book Ticket
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="tab-routes" href="#" onclick="switchTab('routes')">
+                                <i class="fa-solid fa-route menu-icon"></i> Route Admin
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="tab-database" href="#" onclick="switchTab('database')">
+                                <i class="fa-solid fa-database menu-icon"></i> Customers
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="tab-analytics" href="#" onclick="switchTab('analytics')">
+                                <i class="fa-solid fa-chart-line menu-icon"></i> Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="tab-settings" href="#" onclick="switchTab('settings')">
+                                <i class="fa-solid fa-gear menu-icon"></i> Settings
+                            </a>
+                        </li>
+                    </ul>
+                    <hr class="text-muted mx-3">
+                    <div class="px-3 text-muted small text-center">
+                        &copy; 2026 Samkil Artz
+                    </div>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                
+                <section id="sec-dashboard" class="content-section animated-fade-in">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2 text-primary-custom" id="dash-welcome-title">SAMKIL SAFARIS Main Dashboard</h1>
+                        <button class="btn btn-warning-custom btn-sm text-dark fw-bold" onclick="switchTab('booking')">
+                            <i class="fa-solid fa-plus-circle me-1"></i> Quick Booking
+                        </button>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-sm-6 col-lg-3">
+                            <div class="card stat-card bg-primary text-white h-100 border-0 shadow-sm">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-uppercase mb-1 text-white-50 small">Total Bookings</h6>
+                                        <h3 class="mb-0 fw-bold" id="stat-total-bookings">0</h3>
+                                    </div>
+                                    <i class="fa-solid fa-receipt fs-1 opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-6 col-lg-3">
+                            <div class="card stat-card bg-success text-white h-100 border-0 shadow-sm">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-uppercase mb-1 text-white-50 small">Grand Revenue</h6>
+                                        <h3 class="mb-0 fw-bold">KES <span id="stat-grand-revenue">0</span></h3>
+                                    </div>
+                                    <i class="fa-solid fa-money-bill-wave fs-1 opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-6 col-lg-3">
+                            <div class="card stat-card bg-warning text-dark h-100 border-0 shadow-sm">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-uppercase mb-1 text-dark-50 small">Occupied Seats</h6>
+                                        <h3 class="mb-0 fw-bold" id="stat-booked-seats">0</h3>
+                                    </div>
+                                    <i class="fa-solid fa-chair fs-1 opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-6 col-lg-3">
+                            <div class="card stat-card bg-danger text-white h-100 border-0 shadow-sm">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-uppercase mb-1 text-white-50 small">Routes Tracked</h6>
+                                        <h3 class="mb-0 fw-bold" id="stat-active-routes">0</h3>
+                                    </div>
+                                    <i class="fa-solid fa-signs-post fs-1 opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-7">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-header bg-light fw-bold py-3 text-primary-custom d-flex justify-content-between align-items-center">
+                                    <span><i class="fa-solid fa-chart-simple me-2"></i>Route Revenue Breakdowns</span>
+                                    <span class="badge bg-primary rounded-pill">Real-time</span>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0 text-center">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Route Path</th>
+                                                    <th>Standard Fare</th>
+                                                    <th>Total Sales</th>
+                                    
+                                                </tr>
+                                            </thead>
+                                            <tbody id="dash-revenue-table">
+                                                </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-light fw-bold py-3 text-primary-custom">
+                                    <i class="fa-solid fa-clock-history me-2"></i>Live System Context
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                            <span>Today's Total Orders:</span>
+                                            <span class="badge bg-dark fs-6" id="dash-today-bookings">0</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                            <span>Current Capacity Ratio:</span>
+                                            <span class="fw-bold" id="dash-occupancy-ratio">0%</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                            <span>Local Database Integrity:</span>
+                                            <span class="text-success fw-bold"><i class="fa-solid fa-circle-check me-1"></i> Connected</span>
+                                        </li>
+                                    </ul>
+                                    <div class="alert alert-info mt-3 mb-0 border-0 small">
+                                        <i class="fa-solid fa-cloud-sun me-1"></i> All operational state information updates immediately upon changes and runs 100% offline via localStorage.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-routes" class="content-section animated-fade-in d-none">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2 text-primary-custom">Route Management Dashboard</h1>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-header bg-primary text-white fw-bold py-3">
+                                    <span id="route-form-title">Add / Edit Route Configuration</span>
+                                </div>
+                                <div class="card-body">
+                                    <form id="route-form" onsubmit="handleRouteSubmit(event)">
+                                        <input type="hidden" id="route-edit-index" value="-1">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Route Name</label>
+                                            <input type="text" id="route-name" class="form-control" placeholder="e.g., Nairobi - Mwingi" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Fare Amount (KES)</label>
+                                            <input type="number" id="route-fare" class="form-control" min="50" placeholder="e.g., 800" required>
+                                        </div>
+                                        <div class="d-grid gap-2">
+                                            <button type="submit" class="btn btn-success"><i class="fa-solid fa-save me-1"></i> Save Route</button>
+                                            <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-route-edit" style="display:none;" onclick="resetRouteForm()">Cancel</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-header bg-light fw-bold py-3 text-primary-custom">
+                                    Active Transport Corridors & Fares
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0 text-center">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Route Name</th>
+                                                    <th>Standard Fare</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="routes-table-body">
+                                                </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-booking" class="content-section animated-fade-in d-none">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2 text-primary-custom">Ticket Booking & Reservation</h1>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-5 col-md-6">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-header bg-dark text-white fw-bold py-3 text-center">
+                                    <i class="fa-solid fa-bus me-2 text-warning-custom"></i> Interactive 60-Seat Interactive Deck
+                                </div>
+                                <div class="card-body bg-light position-relative">
+                                    <div id="reservation-timer-banner" class="alert alert-warning border-0 p-2 text-center text-dark small fw-bold mb-3 d-none">
+                                        <i class="fa-solid fa-hourglass-half animate-spin me-1"></i> Seat reserved for <span id="timer-countdown">120</span>s
+                                    </div>
+
+                                    <div class="bus-container mx-auto p-3 bg-white border rounded shadow-sm">
+                                        <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                                            <div class="badge bg-secondary p-2"><i class="fa-solid fa-door-open me-1"></i> Entrance</div>
+                                            <div class="driver-wheel text-muted fs-4 px-2"><i class="fa-solid fa-steering-wheel text-dark"></i> Driver</div>
+                                        </div>
+
+                                        <div id="bus-seat-grid" class="d-flex flex-column gap-2">
+                                            </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-center gap-3 flex-wrap mt-3 pt-2 text-center border-top">
+                                        <small><span class="legend-box bg-success"></span> Available</small>
+                                        <small><span class="legend-box bg-warning"></span> Selected</small>
+                                        <small><span class="legend-box bg-danger"></span> Booked</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-7 col-md-6">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-primary text-white fw-bold py-3">
+                                    <i class="fa-solid fa-id-card me-2"></i> Passenger & Manifest Data File
+                                </div>
+                                <div class="card-body">
+                                    <form id="booking-manifest-form" onsubmit="processBookingForm(event)">
+                                        <div class="row g-3">
+                                            <div class="col-6">
+                                                <label class="form-label fw-bold">Generated Booking ID</label>
+                                                <input type="text" id="book-id" class="form-control" readonly text-muted>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label fw-bold">Selected Seat #</label>
+                                                <input type="text" id="book-seat-number" class="form-control text-primary-custom fw-bold" placeholder="Select seat map..." readonly required>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label fw-bold">Full Customer Name</label>
+                                                <input type="text" id="book-name" class="form-control" placeholder="Samkil" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold">National ID / Passport</label>
+                                                <input type="text" id="book-national-id" class="form-control" placeholder="32415678" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold">Active Phone Number</label>
+                                                <input type="tel" id="book-phone" class="form-control" placeholder="0712345678" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold">Gender Status</label>
+                                                <select id="book-gender" class="form-select" required>
+                                                    <option value="" disabled selected>Select Choice</option>
+                                                    <option value="Male">Male</option>
+                                                    <option value="Female">Female</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold">Target Route Path</label>
+                                                <select id="book-route-select" class="form-select" onchange="updateCalculatedFare()" required>
+                                                    <option value="" disabled selected>Select Path</option>
+                                                    </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold">Travel Date</label>
+                                                <input type="date" id="book-date" class="form-control" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold">Calculated Ticket Price (KES)</label>
+                                                <input type="text" id="book-fare-display" class="form-control bg-light fs-5 text-success fw-bold" readonly value="0.00">
+                                            </div>
+                                        </div>
+
+                                        <div class="d-grid gap-2 mt-4">
+                                            <button type="submit" class="btn btn-warning-custom text-dark fw-bold btn-lg">
+                                                <i class="fa-solid fa-check-double me-1"></i> Authorize & Issue Ticket
+                                            </button>
+                                            <button type="button" class="btn btn-secondary btn-sm" onclick="clearBookingSelectionState()">Clear Formulation Fields</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-database" class="content-section animated-fade-in d-none">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2 text-primary-custom">Archived System Manifest & Database</h1>
+                        <div class="btn-group no-print">
+                            <button class="btn btn-outline-success btn-sm" onclick="exportDataToCSV()"><i class="fa-solid fa-file-csv me-1"></i> Export Sheet (CSV)</button>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm border-0 mb-4 no-print">
+                        <div class="card-body bg-light">
+                            <div class="row g-2">
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                                        <input type="text" id="db-search-input" class="form-control" placeholder="Search manifest database records by name, ID, phone, or unique ticket hash keys..." oninput="renderManifestDatabaseTable()">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <select id="db-route-filter" class="form-select" onchange="renderManifestDatabaseTable()">
+                                        <option value="">All Corridors & Paths</option>
+                                        </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0 text-center small-table text-nowrap">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Passenger</th>
+                                            <th>Contact Phone</th>
+                                            <th>Selected Corridor</th>
+                                            <th>Seat #</th>
+                                            <th>Travel Date</th>
+                                            <th>Fare (KES)</th>
+                                            <th>Status</th>
+                                            <th class="no-print">System Admin Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="db-table-body">
+                                        </tbody>
+                                </table>
+                            </div>
+                            <div id="db-empty-state" class="text-center py-5 text-muted d-none">
+                                <i class="fa-solid fa-folder-open fs-1 mb-2"></i>
+                                <p class="mb-0">No historical records found matches filters.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-analytics" class="content-section animated-fade-in d-none">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2 text-primary-custom">Analytical Graphics & Business Intelligence</h1>
+                    </div>
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-light fw-bold py-3 text-primary-custom">
+                                    Revenue Revenue Share per Route
+                                </div>
+                                <div class="card-body chart-wrapper">
+                                    <canvas id="chart-route-revenue"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-light fw-bold py-3 text-primary-custom">
+                                    Seat Allocation Breakdown Ratio (%)
+                                </div>
+                                <div class="card-body chart-wrapper">
+                                    <canvas id="chart-seat-occupancy"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-settings" class="content-section animated-fade-in d-none">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2 text-primary-custom">System Operation Configuration Parameters</h1>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-dark text-white fw-bold py-3">
+                                    Company Branding Meta Profile
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Company Name Identifier</label>
+                                        <input type="text" id="settings-company-name" class="form-control" value="SAMKIL SAFARIS">
+                                    </div>
+                                    <button class="btn btn-primary btn-sm" onclick="saveBrandingProfileSettings()"><i class="fa-solid fa-floppy-disk me-1"></i> Save Meta Configuration</button>
+                                </div>
+                            </div>
+
+                            <div class="card shadow-sm border-0 border-danger card-danger-zone">
+                                <div class="card-header bg-danger text-white fw-bold py-3">
+                                    Destructive Actions Maintenance Panel
+                                </div>
+                                <div class="card-body">
+                                    <p class="small text-muted">Clears all historical system indices from local store instances immediately without server-side confirmations.</p>
+                                    <button class="btn btn-outline-danger btn-sm" onclick="purgeEntireLocalStorageInstance()"><i class="fa-solid fa-trash-can-xmark me-1"></i> Purge & Initialize All Stores</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-light fw-bold py-3 text-primary-custom">
+                                    Storage Backup & Restoration Arrays
+                                </div>
+                                <div class="card-body">
+                                    <p class="small text-muted">Export data as an encrypted, secure JSON string, or restore an entire historical configuration state array.</p>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Raw JSON Backup Matrix String</label>
+                                        <textarea id="settings-backup-area" class="form-control monospace-field small-table" rows="5" readonly></textarea>
+                                    </div>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <button class="btn btn-dark btn-sm" onclick="generateBackupMatrix()"><i class="fa-solid fa-download me-1"></i> Pull System Matrix Backup</button>
+                                        <button class="btn btn-outline-dark btn-sm" onclick="triggerImportPrompt()"><i class="fa-solid fa-upload me-1"></i> Upload & Rewrite Array State</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="receiptModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header no-print bg-light">
+                    <h5 class="modal-title text-primary-custom fw-bold"><i class="fa-solid fa-circle-check text-success me-1"></i> Ticket Saved Successfully</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="clearBookingSelectionState()"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="thermal-receipt-printable-canvas" class="receipt-container p-4 bg-white mx-auto">
+                        <div class="text-center border-bottom border-dashed pb-3 mb-3">
+                            <h3 class="fw-bold tracking-wide mb-1" id="receipt-company-title">SAMKIL SAFARIS</h3>
+                            <p class="text-uppercase small fw-bold text-secondary mb-0">Bus Ticket Receipt</p>
+                            <p class="text-muted small mb-0">Mwingi Town, Kitui County, Kenya</p>
+                        </div>
+                        
+                        <div class="receipt-meta-data-rows border-bottom border-dashed pb-2 mb-3 small">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="text-muted">Receipt Hash:</span>
+                                <span class="fw-bold text-uppercase" id="rcpt-hash">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="text-muted">Booking UUID:</span>
+                                <span class="fw-bold" id="rcpt-uuid">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="text-muted">Issue Date:</span>
+                                <span id="rcpt-issue-timestamp">-</span>
+                            </div>
+                        </div>
+
+                        <div class="passenger-details border-bottom border-dashed pb-2 mb-3">
+                            <h6 class="text-uppercase fw-bold text-center mb-3 tracking-wide bg-light py-1">Manifest Information</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small">Passenger:</span>
+                                <span class="fw-bold text-uppercase fs-6" id="rcpt-passenger">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small">Phone Contact:</span>
+                                <span class="fw-bold" id="rcpt-phone">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small">Corridor Route:</span>
+                                <span class="fw-bold text-primary-custom text-end" id="rcpt-route">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small">Travel Schedule:</span>
+                                <span class="fw-bold" id="rcpt-date">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2 align-items-center">
+                                <span class="text-muted small">Assigned Seat Number:</span>
+                                <span class="badge bg-dark fs-5 font-monospace px-3 py-1" id="rcpt-seat">-</span>
+                            </div>
+                        </div>
+
+                        <div class="payment-summary border-bottom border-dashed pb-2 mb-4">
+                            <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded">
+                                <span class="fw-bold text-uppercase small text-success">Total Amount Paid</span>
+                                <span class="fs-4 fw-bold text-success font-monospace" id="rcpt-amount">KES 0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column align-items-center text-center gap-2 mb-3 py-1">
+                            <div class="d-flex justify-content-center align-items-center gap-4">
+                                <div class="mock-qr-code-box d-flex flex-column align-items-center justify-content-center">
+                                    <i class="fa-solid fa-qrcode fs-1 text-dark mb-1"></i>
+                                    <span class="very-small-text text-muted">SECURE QR</span>
+                                </div>
+                                <div class="mock-stamp-box d-flex align-items-center justify-content-center">
+                                    <div class="stamp-inner text-uppercase text-danger small fw-bold">PASSED<br>SAMKIL</div>
+                                </div>
+                            </div>
+                            <div class="w-100 px-3 mt-2">
+                                <div class="mock-barcode-strip mb-1"></div>
+                                <span class="font-monospace text-uppercase small" style="letter-spacing: 4px;" id="rcpt-barcode-num">00000000</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center pt-2 border-top border-muted">
+                            <p class="fst-italic small mb-0 fw-bold">"Thank you for travelling with SAMKIL SAFARIS"</p>
+                            <span class="very-small-text text-muted">Powered by Samkil Artz Studio Platform</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer no-print bg-light d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal" onclick="clearBookingSelectionState()">Dismiss Window</button>
+                    <div class="d-flex gap-1">
+                        <button type="button" class="btn btn-success btn-sm" onclick="window.print()"><i class="fa-solid fa-print me-1"></i> Print Thermal Receipt</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
